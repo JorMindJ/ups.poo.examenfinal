@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"poo.modelo","c":"BufferedWriterTableroFileManagerTexto","l":"BufferedWriterTableroFileManagerTexto()","u":"%3Cinit%3E()"},{"p":"poo.modelo","c":"BufferedWriterTableroFileManagerTexto","l":"cargar()"},{"p":"poo.modelo","c":"BufferedWriterTableroFileManagerTexto","l":"guardar(Tablero)","u":"guardar(poo.modelo.Tablero)"}];updateSearchResults();

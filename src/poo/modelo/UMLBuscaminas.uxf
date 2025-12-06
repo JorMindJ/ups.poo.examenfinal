@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1.0">
+  <zoom_level>4</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>276</x>
+      <y>292</y>
+      <w>160</w>
+      <h>128</h>
+    </coordinates>
+    <panel_attributes>poo.modelo::Casilla
+--
+-fila: int
+-columna: int
+-mina: boolean
+-numMinasAlrededor: int
+-revelada: boolean
+-marcada: boolean
+--
++Casilla(int fila, int columna): ctor
++revelar(): boolean
++alternarMarcado(): void
++incrementarNumeroMinasAlrededor(): void
++isMina(): boolean
++setMina(boolean mina): void
++getNumMinasAlrededor(): int
++isRevelada(): boolean
++isMarcada(): boolean
++getFila(): int
++getColumna(): int
++setNumMinasAlrededor(int numMinasAlrededor): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>272</x>
+      <y>152</y>
+      <w>176</w>
+      <h>124</h>
+    </coordinates>
+    <panel_attributes>poo.modelo::Tablero
+--
+-casillas: Casilla[][]
+-numFilas: int
+-numColumnas: int
+-numMinas: int
+--
++Tablero(int numFilas, int numColumnas, int numMinas): ctor
+-inicializarCasillas(): void
+-generarMinas(): void
++actualizarNumeroMinasAlrededor(): void
+-obtenerCasillasAlrededor(int fila, int columna): List&lt;Casilla&gt;
++revelarCasilla(int fila, int columna): boolean
++marcarCasilla(int fila, int columna): void
++verificarVictoria(): boolean
++getCasillas(): Casilla[][]
++getNumMinas(): int
++getNumFilas(): int
++getNumColumnas(): int
++setNumMinas(int numMinas): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>260</x>
+      <y>84</y>
+      <w>192</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>poo.modelo::BufferedWriterTableroFileManagerTexto
+--
+-NOMBRE_ARCHIVO_TEXTO = "buscaminas_guardado.txt": String
+--
++guardar(Tablero tablero): void
++cargar(): Tablero
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>316</x>
+      <y>28</y>
+      <w>88</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+poo.modelo::IPersistencia
+--
+--
+~guardar(Tablero tablero): void
+~cargar(): Tablero
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>300</x>
+      <y>520</y>
+      <w>124</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>poo.controlador::BuscaminasControlador
+--
+-modeloTablero: Tablero
+-vista: BuscaminasVistaConsola
+-gestorPersistencia: IPersistencia
+-juegoTerminado: boolean
+--
++BuscaminasControlador(): ctor
++iniciarJuego(): void
+-procesarMovimiento(String input): void
+-verificarEstadoJuego(): void
+-guardarJuego(): void
++main(String[] args): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>276</x>
+      <y>448</y>
+      <w>164</w>
+      <h>52</h>
+    </coordinates>
+    <panel_attributes>poo.vista::BuscaminasVistaConsola
+--
+-scanner = new Scanner(System.in): Scanner
+--
++imprimirTablero(Tablero tablero, boolean mostrarTodo): void
+-obtenerSimbolo(Casilla casilla, boolean mostrarTodo): String
++mostrarMensaje(String mensaje): void
++solicitarEntrada(): String
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>456</x>
+      <y>544</y>
+      <w>160</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>buscaminas.modelo.excepciones::CasillaYaUsadaException
+--
+--
++CasillaYaUsadaException(int fila, int columna): ctor
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>352</x>
+      <y>416</y>
+      <w>12</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>348</x>
+      <y>272</y>
+      <w>12</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+bg=BLACK</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>356</x>
+      <y>64</y>
+      <w>12</w>
+      <h>28</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>420</x>
+      <y>552</y>
+      <w>44</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>90.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>352</x>
+      <y>496</y>
+      <w>12</w>
+      <h>32</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>352</x>
+      <y>120</y>
+      <w>12</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>476</x>
+      <y>180</y>
+      <w>152</w>
+      <h>72</h>
+    </coordinates>
+    <panel_attributes>poo.modelo.test::TableroTest
+--
+-FILAS = 3: int
+-COLUMNAS = 3: int
+--
+~test01_InicializacionYColocacionMinas(): void
+~test02_CalculoMinasAlrededor(): void
+~test03_RevelacionCascadaCompleta(): void
+~test04_RevelacionCascadaDetenidaPorNumero(): void
+~test05_VerificarVictoria(): void
+~test06_ExcepcionCasillaYaUsada(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>476</x>
+      <y>336</y>
+      <w>136</w>
+      <h>52</h>
+    </coordinates>
+    <panel_attributes>poo.modelo.test::CasillaTest
+--
+--
+~test01_RevelarCasillaVacia(): void
+~test02_RevelarCasillaConMina(): void
+~test03_AlternarMarcado(): void
+~test04_NoSePuedeMarcarSiEstaRevelada(): void
+~test05_IncrementarNumMinasAlrededor(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>444</x>
+      <y>212</y>
+      <w>40</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;10.0;80.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>432</x>
+      <y>360</y>
+      <w>52</w>
+      <h>12</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>188</x>
+      <y>0</y>
+      <w>464</w>
+      <h>436</h>
+    </coordinates>
+    <panel_attributes>Modelo</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>260</x>
+      <y>440</y>
+      <w>196</w>
+      <h>72</h>
+    </coordinates>
+    <panel_attributes>Vista</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>256</x>
+      <y>516</y>
+      <w>380</w>
+      <h>104</h>
+    </coordinates>
+    <panel_attributes>Controlador</panel_attributes>
+    <additional_attributes/>
+  </element>
+</diagram>
